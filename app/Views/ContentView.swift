@@ -49,7 +49,7 @@ struct ContentView: View {
                 }
             }
         }
-        .sheet(isPresented: $showWizard) {
+        .sheet(isPresented: $showWizard, onDismiss: { recorder.syncPermission() }) {
             FirstRunWizard()
                 .environmentObject(providers)
                 .environmentObject(app)
@@ -371,6 +371,7 @@ struct RecorderHome: View {
             }
             if recorder.permissionGranted == false {
                 Button {
+                    WizardState.repairMic = true
                     NotificationCenter.default.post(name: .openWizard, object: nil)
                 } label: {
                     Label("Fix microphone in the setup wizard", systemImage: "wrench.and.screwdriver")
@@ -425,9 +426,14 @@ struct RecorderHome: View {
         } else {
             app.update(rec.id, patch: ["status": "error"])
             app.systemAudio.stop()
-            recorder.lastError = recorder.lastError ?? "Recorder could not start. Opening the setup wizard."
-            WizardState.repairMic = true
-            NotificationCenter.default.post(name: .openWizard, object: nil)
+            recorder.syncPermission()
+            if !recorder.permissionGranted {
+                recorder.lastError = "Microphone access is required."
+                WizardState.repairMic = true
+                NotificationCenter.default.post(name: .openWizard, object: nil)
+            } else {
+                recorder.lastError = recorder.lastError ?? "Microphone could not start. Check your audio input device and try again."
+            }
         }
     }
 }

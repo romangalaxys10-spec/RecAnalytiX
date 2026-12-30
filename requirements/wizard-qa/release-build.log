@@ -1,0 +1,99 @@
+Building for production...
+[Planning deferred tasks]
+[8 / 13]
+[9 / 14] RecAnalytiX-product
+[21 / 90]
+[27 / 90]
+[32 / 90]
+[34 / 90]
+[40 / 90]
+[42 / 90]
+[45 / 90]
+[51 / 90]
+[54 / 90]
+[56 / 90]
+[57 / 90]
+[71 / 90]
+[72 / 90]
+[77 / 90]
+[82 / 90]
+[83 / 90]
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Audio/RecorderEngine.swift:101:9: warning: result of call to 'stop()' is unused [#NoUsage]
+ 99 | 
+100 |     func cancel() {
+101 |         stop()
+    |         `- warning: result of call to 'stop()' is unused [#NoUsage]
+102 |         if let url = destination {
+103 |             try? FileManager.default.removeItem(at: url)
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Bridge/CoreBridge.swift:57:19: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+55 | 
+56 |     static func version() throws -> [String: Any] {
+57 |         let raw = try unwrapCString(recanalyx_version())
+   |                   `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+58 |         guard let obj = parse(raw) as? [String: Any] else {
+59 |             throw CoreError.badJSON(String(raw.prefix(200)))
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Services/ProcessingService.swift:126:13: warning: initialization of immutable value 'kind' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+124 |         ]) as! [String: Any]
+125 |         let res = try await HTTPClient.perform(blueprint: bp, provider: chat, key: key)
+126 |         let kind = bp["kind"] as? String ?? "openai_chat"
+    |             `- warning: initialization of immutable value 'kind' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+127 |         let msgAny = try Core.call("pipeline.parse_chat", [
+128 |             "id": recordingID,
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/ContentView.swift:67:10: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 65 |             showWizard = true
+ 66 |         }
+ 67 |         .onChange(of: updates.available) { av in
+    |          `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 68 |             if av != nil { showUpdate = true }
+ 69 |         }
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/FirstRunWizard.swift:264:13: warning: using '_' to ignore the result of a Void-returning function is redundant
+262 |             let item = NSItemProvider()
+263 |             item.suggestedName = "RecAnalytiX"
+264 |             _ = item.registerObject(url as NSURL, visibility: .all)
+    |             `- warning: using '_' to ignore the result of a Void-returning function is redundant
+265 |             return item
+266 |         }
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/RecordingDetailView.swift:37:10: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 35 |         }
+ 36 |         .onAppear { hydrate() }
+ 37 |         .onChange(of: app.selectedID) { _ in hydrate() }
+    |          `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 38 |         .onChange(of: app.recordings) { _ in
+ 39 |             // keep local editors in sync if list refreshes after process
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/RecordingDetailView.swift:38:10: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 36 |         .onAppear { hydrate() }
+ 37 |         .onChange(of: app.selectedID) { _ in hydrate() }
+ 38 |         .onChange(of: app.recordings) { _ in
+    |          `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 39 |             // keep local editors in sync if list refreshes after process
+ 40 |             if loadedForID == app.selectedID { return }
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/SettingsView.swift:25:22: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 23 |                         }
+ 24 |                     }
+ 25 |                     .onChange(of: providers.speechProviderID) { _ in providers.persist() }
+    |                      `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 26 | 
+ 27 |                     Picker("Chat / analysis", selection: $providers.chatProviderID) {
+
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/SettingsView.swift:33:22: warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 31 |                         }
+ 32 |   [86 / 90] RecAnalytiX-product
+                  }
+ 33 |                     .onChange(of: providers.chatProviderID) { _ in providers.persist() }
+    |                      `- warning: 'onChange(of:perform:)' was deprecated in macOS 14.0: Use `onChange` with a two or zero parameter action closure instead. [#DeprecatedDeclaration]
+ 34 |                 }
+ 35 |                 Section("Providers") {
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[88 / 90] RecAnalytiX-product
+[89 / 90] RecAnalytiX-product
+Build complete! (11,06 sec)

@@ -2,6 +2,17 @@ import XCTest
 @testable import RecAnalytiX
 
 final class RecAnalytiXTests: XCTestCase {
+    func testWizardNavigation() {
+        for mic in [false, true] {
+            for busy in [false, true] {
+                for fetching in [false, true] {
+                    XCTAssertEqual(WizardNavigation.canContinue(step: 0, microphoneAllowed: mic, busy: busy, fetching: fetching), mic && !busy && !fetching)
+                    XCTAssertEqual(WizardNavigation.canContinue(step: 1, microphoneAllowed: mic, busy: busy, fetching: fetching), !busy && !fetching)
+                }
+            }
+        }
+    }
+
     func testCoreVersion() throws {
         let v = try Core.version()
         XCTAssertEqual(v["brand"] as? String, "RecAnalytiX")

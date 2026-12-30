@@ -1,0 +1,49 @@
+Building for debugging...
+[2 / 5] RecAnalytiX-product
+[3 / 6] RecAnalytiX-product
+[5 / 9] RecAnalytiX
+[6 / 10] RecAnalytiX
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/FirstRunWizard.swift:264:13: warning: using '_' to ignore the result of a Void-returning function is redundant
+262 |             let item = NSItemProvider()
+263 |             item.suggestedName = "RecAnalytiX"
+264 |             _ = item.registerObject(url as NSURL, visibility: .all)
+    |             `- warning: using '_' to ignore the result of a Void-returning function is redundant
+265 |             return item
+266 |         }
+[10 / 15] RecAnalytiX-product
+[12 / 16] RecAnalytiX-product
+/private/tmp/recanalytix-wizard-qa.c0vlzQ/app/Views/FirstRunWizard.swift:264:13: warning: using '_' to ignore the result of a Void-returning function is redundant
+262 |             let item = NSItemProvider()
+263 |             item.suggestedName = "RecAnalytiX"
+264 |             _ = item.registerObject(url as NSURL, visibility: .all)
+    |             `- warning: using '_' to ignore the result of a Void-returning function is redundant
+265 |             return item
+266 |         }
+[15 / 19] RecAnalytiX
+[18 / 19] RecAnalytiXTests-product
+Build complete! (4,39 sec)
+Test Suite 'All tests' started at 2026-12-30 20:17:04.677.
+Test Suite 'RecAnalytiXTests.xctest' started at 2026-12-30 20:17:04.684.
+Test Suite 'RecAnalytiXTests' started at 2026-12-30 20:17:04.684.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testCitationClock]' started.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testCitationClock]' passed (0.001 seconds).
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testCoreVersion]' started.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testCoreVersion]' passed (0.001 seconds).
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testMockPipeline]' started.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testMockPipeline]' passed (0.023 seconds).
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testProviderPresets]' started.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testProviderPresets]' passed (0.000 seconds).
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testStoreLifecycle]' started.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testStoreLifecycle]' passed (0.011 seconds).
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testWizardNavigation]' started.
+Test Case '-[RecAnalytiXTests.RecAnalytiXTests testWizardNavigation]' passed (0.000 seconds).
+Test Suite 'RecAnalytiXTests' passed at 2026-12-30 20:17:04.720.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.036 (0.037) seconds
+Test Suite 'RecAnalytiXTests.xctest' passed at 2026-12-30 20:17:04.720.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.036 (0.037) seconds
+Test Suite 'All tests' passed at 2026-12-30 20:17:04.720.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.036 (0.044) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
