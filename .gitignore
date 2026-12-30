@@ -1,0 +1,9 @@
+.build/
+core/target/
+dist/
+resources/AppIcon.iconset/
+resources/icon_1024.png
+reference/
+*.tmp
+.DS_Store
+*.app.zip

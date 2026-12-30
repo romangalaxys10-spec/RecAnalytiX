@@ -1,0 +1,22 @@
+
+running 17 tests
+test tests::default ... ok
+test tests::explicit_reflection ... ok
+test tests::georgian ... ok
+test tests::explicit_negotiation ... ok
+test tests::english_price ... ok
+test tests::explicit_relationship ... ok
+test tests::hebrew ... ok
+test tests::no_duplicate ... ok
+test tests::mixed ... ok
+test tests::ordinary_relationship_word_not_opt_in ... ok
+test tests::no_implicit_diagnosis ... ok
+test tests::no_implicit_sensitive_route ... ok
+test tests::russian_price ... ok
+test tests::unknown_language ... ok
+test tests::reason_is_explicit ... ok
+test tests::vietnamese ... ok
+test tests::work_default ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

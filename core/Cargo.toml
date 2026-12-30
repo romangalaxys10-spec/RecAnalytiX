@@ -1,0 +1,26 @@
+[package]
+name = "recanalyx"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.100.1"
+description = "RecAnalytiX native core: storage, pipeline, providers, grounded Q&A"
+license = "MIT"
+
+[lib]
+name = "recanalyx"
+crate-type = ["staticlib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+# Intentionally empty. RecAnalytiX core uses std only so no unrecognized
+# third-party code is pulled into a microphone/notes app.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,15 @@
+stages: [test]
+
+test-core:
+  stage: test
+  image: rust:1.100
+  script:
+    - cargo test --manifest-path core/Cargo.toml
+  rules:
+    - if: $CI_COMMIT_BRANCH
+
+test-app:
+  stage: test
+  script:
+    - echo "macOS runner not guaranteed on gitlab.com shared. Core tests are the gate."
+  allow_failure: true
