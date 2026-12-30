@@ -103,6 +103,9 @@ final class WizardState: ObservableObject {
 
     static let completedKey = "wizard.completed.v1"
 
+    /// When Record fails on permissions, the app opens the wizard on the mic step.
+    static var repairMic = false
+
     static var shouldShow: Bool {
         !UserDefaults.standard.bool(forKey: completedKey)
     }
@@ -168,6 +171,10 @@ struct FirstRunWizard: View {
         .frame(width: 620, height: 560)
         .onAppear {
             wiz.refresh()
+            if WizardState.repairMic {
+                wiz.step = 1
+                WizardState.repairMic = false
+            }
             if wiz.selectedProviderID == nil {
                 wiz.selectedProviderID = providers.speechProviderID ?? providers.profiles.first?.id
             }

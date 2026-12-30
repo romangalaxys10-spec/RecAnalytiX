@@ -61,7 +61,7 @@ A six-step wizard walks mic, Accessibility, optional Screen Recording (system au
 - **Microphone** is the permission used for recording.
 - **Accessibility** is drag-and-drop / System Settings. RecAnalytiX does not click that pane and does not control other apps.
 - **Screen Recording** is optional, audio-only, and only if you tick "Also capture system audio".
-- **Repair** uses `tccutil reset Microphone com.recanalytix.app` (RecAnalytiX only), then asks macOS again.
+- **Repair** uses `tccutil reset Microphone com.recanalytix.app` (RecAnalytiX only), then asks macOS again. If you press Record while a permission is broken, the wizard opens on the mic step by itself.
 
 Replay: menu **View > Run setup wizard again**.
 

@@ -29,6 +29,11 @@ final class RecorderEngine: NSObject, ObservableObject {
         return granted
     }
 
+    /// Silent status sync. Does not prompt.
+    func syncPermission() {
+        permissionGranted = AVAudioApplication.shared.recordPermission == .granted
+    }
+
     func start(to url: URL) -> Bool {
         lastError = nil
         if isRecording {

@@ -391,9 +391,12 @@ struct RecorderHome: View {
     }
 
     private func startFlow() async {
+        recorder.syncPermission()
         let granted = await recorder.requestPermission()
         guard granted else {
-            recorder.lastError = "Microphone permission denied. Enable it in System Settings > Privacy & Security > Microphone."
+            recorder.lastError = "Microphone permission is blocking Record. Opening the setup wizard to repair it."
+            WizardState.repairMic = true
+            NotificationCenter.default.post(name: .openWizard, object: nil)
             return
         }
         let rec = app.beginRecording(
@@ -422,6 +425,9 @@ struct RecorderHome: View {
         } else {
             app.update(rec.id, patch: ["status": "error"])
             app.systemAudio.stop()
+            recorder.lastError = recorder.lastError ?? "Recorder could not start. Opening the setup wizard."
+            WizardState.repairMic = true
+            NotificationCenter.default.post(name: .openWizard, object: nil)
         }
     }
 }
